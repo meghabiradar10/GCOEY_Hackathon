@@ -22,10 +22,8 @@ import {
 import { MapContainer, TileLayer, Marker, Popup, Polyline, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
-import { useLanguage } from '../context/LanguageContext';
 import { toast } from 'react-toastify';
 import LocationSearch from '../components/common/LocationSearch';
-import { jsPDF } from 'jspdf';
 import { useWallet } from '../context/WalletContext';
 
 
@@ -93,8 +91,19 @@ const vehicles = [
     },
 ];
 
+const calculateDistance = (lat1, lon1, lat2, lon2) => {
+    const R = 6371; // Radius of the earth in km
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = 
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return R * c; // Distance in km
+};
+
 const Logistics = () => {
-    const { t } = useLanguage();
     const [activeTab, setActiveTab] = useState('track'); // 'book' or 'track'
     const [trackingId, setTrackingId] = useState('GRM-7829-X2');
     const [truckPos, setTruckPos] = useState([19.0760, 72.8777]); // Mumbai area
@@ -108,9 +117,9 @@ const Logistics = () => {
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedVehicle, setSelectedVehicle] = useState(null);
     const [isBooked, setIsBooked] = useState(false);
-    const [realDistance, setRealDistance] = useState(0);
 
-    const handleDownloadReceipt = () => {
+    const handleDownloadReceipt = async () => {
+        const { jsPDF } = await import('jspdf');
         const doc = new jsPDF();
         const total = Math.round(realDistance * parseFloat(selectedVehicle?.price.replace(/[₹/km]/g, '') || 15));
         
@@ -203,22 +212,7 @@ const Logistics = () => {
         window.open(`https://wa.me/919876543210?text=${encodeURIComponent("Hello Rajesh, I'm checking on my shipment GRM-TR-8821.")}`, '_blank');
     };
 
-    const calculateDistance = (lat1, lon1, lat2, lon2) => {
-        const R = 6371; // Radius of the earth in km
-        const dLat = (lat2 - lat1) * Math.PI / 180;
-        const dLon = (lon2 - lon1) * Math.PI / 180;
-        const a = 
-            Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-            Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
-            Math.sin(dLon / 2) * Math.sin(dLon / 2);
-        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-        return R * c; // Distance in km
-    };
-
-    useEffect(() => {
-        const dist = calculateDistance(origin[0], origin[1], destination[0], destination[1]);
-        setRealDistance(dist);
-    }, [origin, destination]);
+    const realDistance = calculateDistance(origin[0], origin[1], destination[0], destination[1]);
 
     const handleGetEstimates = () => {
         setIsCalculating(true);
@@ -236,7 +230,7 @@ const Logistics = () => {
         toast.success(`Tracking shipment ${searchQuery}`);
     };
 
-    const { balance, spendFunds } = useWallet();
+    const { spendFunds } = useWallet();
 
     const handleConfirmBooking = () => {
         if (!selectedVehicle) {

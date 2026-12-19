@@ -1,16 +1,111 @@
-# React + Vite
+# GramAI – Rural Services on Demand
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**GramAI** is a React + Vite web application designed to empower smart villages and farmers with agricultural services, equipment rentals, logistics, crop scan demo, government scheme guidance, marketplace shopping, land leasing, and financial management.
 
-Currently, two official plugins are available:
+Frontend prototype. Data is stored in the browser's `localStorage` (no backend/database yet). Login is a demo login. Deployed on Firebase Hosting.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Live deployment: https://gramai-30c5f.web.app
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+### Farmer Tools & Services
+- **Dashboard (`/`)** – Role-aware overview of bookings, wallet balance, recent activities, and quick access to services.
+- **Rent a Tractor (`/tractors`)** – Browse and book tractors and farm machinery with GPS map support (`leaflet` / `react-leaflet`).
+- **Agri Logistics (`/logistics`)** – Book agricultural transport and track logistics requests.
+- **Land Lease & Rent (`/land-lease`)** – Search and list farmland for lease, inspect soil type and lease duration, and generate lease agreements.
+- **Rural Services (`/services`)** – Hire local rural service providers.
+- **AI Crop Scan (`/ai-scan`)** – MobileNet image classification with a rule-based mapping to a sample disease list (demo), plus PDF report export (`jspdf`).
+- **Govt Buddy AI (`/chatbot`)** – Rule-based assistant using keyword matching against an inlined knowledge base for farming and government scheme queries.
+- **Govt Schemes (`/government-schemes`)** – Browse government agricultural schemes.
+- **Money Manager (`/financial-planning`)** & **Farm Calculator (`/farm-calculator`)** – Farm budgeting, charts (`chart.js` / `react-chartjs-2`), and calculation utilities.
+- **Farming Solutions (`/farming-solutions`)** – Guides and solutions for crops and farming practices.
+- **Agri Market (`/agri-market`)** – Browse agricultural inputs (fertilizers, seeds, pesticides, insecticides, machinery, tools), manage cart, checkout, and download receipts.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Multi-Role Support & Account Management
+- **Provider Hub (`/provider-hub`)** – Dedicated workspace for equipment and service providers (`provider` role).
+- **Admin Hub (`/admin`, `/admin/:tab`)** – Platform administration, user management, reports, and system settings (`admin` / `superadmin` roles).
+- **My Wallet (`/wallet`)**, **Notifications (`/notifications`)**, and **Upgrade Hub (`/pricing`)** – Shared across farmer and provider accounts.
+- **Multi-Language & Theme** – Switch between **English (`en`)**, **Marathi (`mr`)**, and **Hindi (`hi`)**, plus light/dark theme support.
+
+---
+
+## Demo Authentication
+
+Authentication in `src/context/AuthContext.jsx` uses simulated OTP and demo accounts stored in `localStorage` (`gramai_session`):
+
+- **Demo OTP**: `1234` (or leave blank on the OTP step)
+- **Demo Accounts**:
+  - **Farmer**: `Rajesh Farmer` (`9876543210`)
+  - **Provider**: `Raju Patil Farm Services` (`9876543211`) / `Sanjay Deshmukh Rentals` (`9876543212`)
+  - **Admin**: `System Admin` (`9876543213`)
+
+---
+
+## Tech Stack
+
+- **Frontend**: React, Vite, React Router (`react-router-dom`)
+- **Styling & Animation**: Tailwind CSS, Framer Motion, Lucide React, `clsx`, `tailwind-merge`
+- **AI & Data Visualization**: TensorFlow.js (`@tensorflow/tfjs`) + MobileNet (`@tensorflow-models/mobilenet`), Chart.js (`chart.js` / `react-chartjs-2`)
+- **Maps & Utilities**: Leaflet (`leaflet` / `react-leaflet`), jsPDF (`jspdf`), `react-toastify`
+
+---
+
+## Project Structure
+
+```text
+.
+├── public/                 # Static assets (lands, products, icons)
+├── src/
+│   ├── components/
+│   │   ├── common/         # GpsMap, LocationSearch, Skeleton
+│   │   └── layout/         # Navbar, Sidebar
+│   ├── context/            # AuthContext, LanguageContext, ThemeContext, WalletContext
+│   ├── data/               # mockDB, platformStore
+│   ├── pages/              # Route pages (Dashboard, TractorBooking, AICropScan, etc.)
+│   ├── App.jsx             # App routes and role-protected routing
+│   └── main.jsx            # Entry point and context providers
+├── render.yaml             # Render static site configuration
+├── package.json
+└── vite.config.js
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+- Node.js `>= 20` and `npm`
+
+### Installation & Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+The development server runs by default at `http://localhost:5173/`.
+
+### Available Scripts
+
+| Script | Description |
+| --- | --- |
+| `npm run dev` | Start Vite development server |
+| `npm run build` | Build production bundle into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint across the project |
+
+---
+
+## Deployment
+
+Built static assets from `dist/` (`npm run build`) are deployed on Firebase Hosting (`https://gramai-30c5f.web.app`). A Render static site configuration is also included in `render.yaml`.
+
+---
+
+## Limitations / Roadmap
+
+- **Backend & Authentication**: Replace `localStorage` persistence and demo OTP login with a real backend database and production authentication.
+- **Crop Disease Model**: Replace the generic MobileNet + keyword heuristic mapping with a dedicated trained plant-disease detection model.
+- **Payment Gateway**: Integrate a real payment gateway for wallet top-ups and marketplace/booking transactions.

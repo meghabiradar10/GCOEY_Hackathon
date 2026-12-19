@@ -13,14 +13,12 @@ import { useAuth } from '../context/AuthContext';
 import { 
     createBooking, 
     addWalletCredit, 
-    getAvailableEquipments, 
     getAllBookings, 
     updateBookingStatus, 
     updateBooking 
 } from '../data/platformStore';
 import GpsMap from '../components/common/GpsMap';
 import LocationSearch from '../components/common/LocationSearch';
-import { jsPDF } from 'jspdf';
 import { toast } from 'react-toastify';
 
 /* ─── Static Demo Data ─────────────────────────────────── */
@@ -270,7 +268,8 @@ const TractorBooking = () => {
     const [activeBookingId, setActiveBookingId] = useState(null);
     const [bookingStatus, setBookingStatus] = useState('PENDING');
 
-    const handleDownloadReceipt = () => {
+    const handleDownloadReceipt = async () => {
+        const { jsPDF } = await import('jspdf');
         const doc = new jsPDF();
         
         // Colors
@@ -353,7 +352,7 @@ const TractorBooking = () => {
         toast.success("Tractor Receipt Downloaded!");
     };
 
-    const { balance, spendFunds } = useWallet();
+    const { spendFunds } = useWallet();
 
     const handleFinishWork = () => {
         const bId = activeBookingId || `TRC-${Math.floor(Math.random() * 90000) + 10000}`;
@@ -456,6 +455,9 @@ const TractorBooking = () => {
                     const { latitude, longitude } = position.coords;
                     try {
                         const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`);
+                        if (!res.ok) {
+                            throw new Error(`Reverse geocoding failed: ${res.status}`);
+                        }
                         const data = await res.json();
                         const addr = data.address;
                         const placeName = addr.village || addr.suburb || addr.town || addr.city || 'My Farm';
@@ -464,11 +466,12 @@ const TractorBooking = () => {
                         setVillage(placeName); setLocation(fullLoc); setLocating(false); setStage('category');
                         toast.success(`${l.loc_fixed}: ${fullLoc}`);
                     } catch (err) {
+                        console.error("Reverse geocoding error:", err);
                         setVillage('Kothrud'); setLocation('Kothrud, Pune'); setLocating(false); setStage('category');
-                        toast.success('📍 Kothrud, Pune');
+                        toast.warn('Location lookup failed. Using demo location: Kothrud, Pune');
                     }
                 },
-                (err) => {
+                () => {
                     setLocating(false); setVillage('Kothrud'); setLocation('Kothrud, Pune'); setStage('category');
                     toast.error(lang === 'mr' ? 'GPS सापडले नाही, कृपया नोंद करा' : 'GPS error. Using Demo Location: Kothrud');
                 }

@@ -9,7 +9,6 @@ import { useLanguage } from '../context/LanguageContext';
 import { useWallet } from '../context/WalletContext';
 import { toast } from 'react-toastify';
 import LocationSearch from '../components/common/LocationSearch';
-import { jsPDF } from 'jspdf';
 
 const AgriMarket = () => {
     const { t, lang } = useLanguage();
@@ -18,9 +17,8 @@ const AgriMarket = () => {
     const [cart, setCart] = useState([]);
     const [showCart, setShowCart] = useState(false);
     const [checkoutStep, setCheckoutStep] = useState(0); // 0: Browse, 1: Address, 2: Payment, 3: Success
-    const [address, setAddress] = useState(null);
-    const [addressName, setAddressName] = useState('');
-    const [isPlacingOrder, setIsPlacingOrder] = useState(false);
+    const [addressName] = useState('');
+    const [, setIsPlacingOrder] = useState(false);
     const [orderId, setOrderId] = useState('');
     const [paymentMethod, setPaymentMethod] = useState('wallet');
 
@@ -173,10 +171,10 @@ const AgriMarket = () => {
 
         setIsPlacingOrder(true);
         setTimeout(() => {
+            const id = `AGRI-${Math.floor(Math.random() * 9000000) + 1000000}`;
             if (paymentMethod === 'wallet') {
-                spendFunds(cartTotal, `Order for AgriMarket #${Math.floor(Math.random() * 90000) + 10000}`);
+                spendFunds(cartTotal, `Order for AgriMarket #${id}`);
             }
-            const id = 'AGRI-' + Math.floor(Math.random() * 9000000) + 1000000;
             setOrderId(id);
             setIsPlacingOrder(false);
             setCheckoutStep(3);
@@ -184,8 +182,9 @@ const AgriMarket = () => {
         }, 2000);
     };
 
-    const generateReceipt = () => {
+    const generateReceipt = async () => {
         try {
+            const { jsPDF } = await import('jspdf');
             const doc = new jsPDF();
             doc.setFillColor(245, 248, 245);
             doc.rect(0, 0, 210, 297, 'F');

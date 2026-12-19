@@ -4,10 +4,8 @@ import { Check, Zap, Crown, Rocket, Star } from 'lucide-react';
 import { toast } from 'react-toastify';
 
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
 
 const PricingPage = () => {
-    const { user } = useAuth();
     const navigate = useNavigate();
     const [isProvider, setIsProvider] = useState(false);
 

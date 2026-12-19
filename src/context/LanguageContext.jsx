@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const LanguageContext = createContext();
 
-export const translations = {
+const translations = {
     en: {
         dashboard: "Dashboard",
         rentTractor: "Rent a Tractor",

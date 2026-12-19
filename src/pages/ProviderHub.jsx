@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     Tractor,
@@ -75,12 +75,12 @@ const ProviderHub = () => {
     const [formImg, setFormImg] = useState(PRESET_IMAGES[0].url);
     const [formAvailable, setFormAvailable] = useState(true);
 
-    const loadData = () => {
+    const loadData = useCallback(() => {
         const eq = getEquipmentsByProvider(providerId);
         const bk = getBookingsByProvider(providerId);
         setEquipments(eq);
         setBookingsList(bk);
-    };
+    }, [providerId]);
 
     useEffect(() => {
         loadData();
@@ -90,7 +90,7 @@ const ProviderHub = () => {
             window.removeEventListener('storage', loadData);
             clearInterval(interval);
         };
-    }, [providerId]);
+    }, [loadData]);
 
     // Metrics
     const totalEarnings = useMemo(() => {

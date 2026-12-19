@@ -637,7 +637,7 @@ export function getAllWallets() {
     return getFromStorage(STORAGE_KEYS.WALLETS, SEED_WALLETS);
 }
 
-export function getUserWallet(userId, role = 'farmer') {
+export function getUserWallet(userId) {
     if (!userId) {
         return { balance: 0, transactions: [] };
     }

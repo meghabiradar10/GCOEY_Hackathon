@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -29,7 +29,7 @@ import {
 } from 'chart.js';
 import { Line, Bar, Doughnut } from 'react-chartjs-2';
 import { useAuth } from '../context/AuthContext';
-import { bookings, farmers, tractors, transactions } from '../data/mockDB';
+import { bookings } from '../data/mockDB';
 import { getEquipmentsByProvider, getBookingsByProvider, updateBookingStatus } from '../data/platformStore';
 import Skeleton from '../components/common/Skeleton';
 import GpsMap from '../components/common/GpsMap';
@@ -104,6 +104,9 @@ const useWeather = () => {
                 const response = await fetch(
                     `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${long}&current_weather=true`
                 );
+                if (!response.ok) {
+                    throw new Error(`Weather API error: ${response.status}`);
+                }
                 const data = await response.json();
 
                 setWeather({
@@ -135,40 +138,43 @@ const getWeatherCondition = (code) => {
     return 'Stormy';
 };
 
-const StatCard = ({ title, value, icon: Icon, trend, color, loading }) => (
-    <motion.div
-        whileHover={{ y: -5 }}
-        className="glass-card p-6 rounded-3xl"
-    >
-        {loading ? (
-            <div className="space-y-4">
-                <Skeleton className="w-12 h-12" />
-                <Skeleton className="w-24 h-4" />
-                <Skeleton className="w-32 h-8" />
-            </div>
-        ) : (
-            <>
-                <div className="flex items-start justify-between">
-                    <div className={`p-3 rounded-2xl ${color}`}>
-                        <Icon className="w-6 h-6 text-white" />
+const StatCard = ({ title, value, icon, trend, color, loading }) => {
+    const Icon = icon;
+    return (
+        <motion.div
+            whileHover={{ y: -5 }}
+            className="glass-card p-6 rounded-3xl"
+        >
+            {loading ? (
+                <div className="space-y-4">
+                    <Skeleton className="w-12 h-12" />
+                    <Skeleton className="w-24 h-4" />
+                    <Skeleton className="w-32 h-8" />
+                </div>
+            ) : (
+                <>
+                    <div className="flex items-start justify-between">
+                        <div className={`p-3 rounded-2xl ${color}`}>
+                            <Icon className="w-6 h-6 text-white" />
+                        </div>
+                        {trend && (
+                            <span className={`flex items-center text-xs font-bold ${trend > 0 ? 'text-green-500' : 'text-red-500'}`}>
+                                {trend > 0 ? <ArrowUpRight className="w-4 h-4" /> : <ArrowDownRight className="w-4 h-4" />}
+                                {Math.abs(trend)}%
+                            </span>
+                        )}
                     </div>
-                    {trend && (
-                        <span className={`flex items-center text-xs font-bold ${trend > 0 ? 'text-green-500' : 'text-red-500'}`}>
-                            {trend > 0 ? <ArrowUpRight className="w-4 h-4" /> : <ArrowDownRight className="w-4 h-4" />}
-                            {Math.abs(trend)}%
-                        </span>
-                    )}
-                </div>
-                <div className="mt-4">
-                    <p className="text-slate-500 dark:text-slate-400 text-sm font-medium">{title}</p>
-                    <h3 className="text-2xl font-bold mt-1">
-                        <CountUp value={value} />
-                    </h3>
-                </div>
-            </>
-        )}
-    </motion.div>
-);
+                    <div className="mt-4">
+                        <p className="text-slate-500 dark:text-slate-400 text-sm font-medium">{title}</p>
+                        <h3 className="text-2xl font-bold mt-1">
+                            <CountUp value={value} />
+                        </h3>
+                    </div>
+                </>
+            )}
+        </motion.div>
+    );
+};
 
 const FarmerDash = ({ user, loading, t, weather, weatherLoading, navigate }) => {
     const stats = [
@@ -264,19 +270,19 @@ const FarmerDash = ({ user, loading, t, weather, weatherLoading, navigate }) => 
     );
 };
 
-const ProviderDash = ({ user, loading, t, navigate }) => {
+const ProviderDash = ({ user, loading, navigate }) => {
     const providerId = user?.id || 'provider_1';
     const [providerEquipments, setProviderEquipments] = useState([]);
     const [providerBookings, setProviderBookings] = useState([]);
     const [showHeatmap, setShowHeatmap] = useState(false);
     const [selectedBooking, setSelectedBooking] = useState(null);
 
-    const loadProviderData = () => {
+    const loadProviderData = useCallback(() => {
         const eq = getEquipmentsByProvider(providerId);
         const bk = getBookingsByProvider(providerId);
         setProviderEquipments(eq);
         setProviderBookings(bk);
-    };
+    }, [providerId]);
 
     useEffect(() => {
         loadProviderData();
@@ -286,7 +292,7 @@ const ProviderDash = ({ user, loading, t, navigate }) => {
             window.removeEventListener('storage', loadProviderData);
             clearInterval(interval);
         };
-    }, [providerId]);
+    }, [loadProviderData]);
 
     // Dynamic metrics
     const totalRevenue = providerBookings
@@ -573,7 +579,8 @@ const ProviderDash = ({ user, loading, t, navigate }) => {
     );
 };
 
-const AdminDash = ({ user, loading, t }) => {
+const AdminDash = ({ loading }) => {
+    const [trafficWidths] = useState(() => Array.from({ length: 4 }, () => Math.random() * 100));
     return (
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
             <div>
@@ -605,15 +612,15 @@ const AdminDash = ({ user, loading, t }) => {
                     </div>
                 </div>
                 <div className="glass-card p-8 rounded-[40px]">
-                    <h4 className="text-xl font-bold mb-8">Server Traffic (Live)</h4>
+                    <h4 className="text-xl font-bold mb-8">Sample Traffic (Demo)</h4>
                     <div className="space-y-6">
-                        {Array.from({ length: 4 }).map((_, i) => (
+                        {trafficWidths.map((width, i) => (
                             <div key={i} className="flex items-center justify-between">
                                 <span className="text-sm font-bold opacity-70">Zone {i + i * 2}</span>
                                 <div className="flex-1 mx-8 h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                                     <motion.div
                                         initial={{ width: 0 }}
-                                        animate={{ width: `${Math.random() * 100}%` }}
+                                        animate={{ width: `${width}%` }}
                                         className="h-full bg-blue-500"
                                     />
                                 </div>
@@ -639,8 +646,8 @@ const Dashboard = () => {
         return () => clearTimeout(timer);
     }, []);
 
-    if (user?.role === 'provider') return <ProviderDash user={user} loading={loading} t={t} navigate={navigate} />;
-    if (user?.role === 'admin' || user?.role === 'superadmin') return <AdminDash user={user} loading={loading} t={t} />;
+    if (user?.role === 'provider') return <ProviderDash user={user} loading={loading} navigate={navigate} />;
+    if (user?.role === 'admin' || user?.role === 'superadmin') return <AdminDash loading={loading} />;
     return <FarmerDash user={user} loading={loading} t={t} weather={weather} weatherLoading={weatherLoading} navigate={navigate} />;
 };
 

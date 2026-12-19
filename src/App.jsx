@@ -1,26 +1,34 @@
+import React, { useState, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import Sidebar from './components/layout/Sidebar';
 import Navbar from './components/layout/Navbar';
-import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
-import TractorBooking from './pages/TractorBooking';
-import ServiceProviders from './pages/ServiceProviders';
-import AICropScan from './pages/AICropScan';
-import AIChatbot from './pages/AIChatbot';
-import Wallet from './pages/Wallet';
-import AdminPanel from './pages/AdminPanel';
-import Notifications from './pages/Notifications';
-import Pricing from './pages/Pricing';
 import Register from './pages/Register';
-import ProviderHub from './pages/ProviderHub';
-import GovernmentSchemes from './pages/GovernmentSchemes';
-import FinancialPlanning from './pages/FinancialPlanning';
-import FarmCalculator from './pages/FarmCalculator';
-import FarmingSolutions from './pages/FarmingSolutions';
-import AgriMarket from './pages/AgriMarket';
-import LandLease from './pages/LandLease';
-import Logistics from './pages/Logistics';
+
+const Dashboard = React.lazy(() => import('./pages/Dashboard'));
+const TractorBooking = React.lazy(() => import('./pages/TractorBooking'));
+const ServiceProviders = React.lazy(() => import('./pages/ServiceProviders'));
+const AICropScan = React.lazy(() => import('./pages/AICropScan'));
+const AIChatbot = React.lazy(() => import('./pages/AIChatbot'));
+const Wallet = React.lazy(() => import('./pages/Wallet'));
+const AdminPanel = React.lazy(() => import('./pages/AdminPanel'));
+const Notifications = React.lazy(() => import('./pages/Notifications'));
+const Pricing = React.lazy(() => import('./pages/Pricing'));
+const ProviderHub = React.lazy(() => import('./pages/ProviderHub'));
+const GovernmentSchemes = React.lazy(() => import('./pages/GovernmentSchemes'));
+const FinancialPlanning = React.lazy(() => import('./pages/FinancialPlanning'));
+const FarmCalculator = React.lazy(() => import('./pages/FarmCalculator'));
+const FarmingSolutions = React.lazy(() => import('./pages/FarmingSolutions'));
+const AgriMarket = React.lazy(() => import('./pages/AgriMarket'));
+const LandLease = React.lazy(() => import('./pages/LandLease'));
+const Logistics = React.lazy(() => import('./pages/Logistics'));
+
+const PageLoader = () => (
+  <div className="min-h-[60vh] flex items-center justify-center">
+    <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary-600"></div>
+  </div>
+);
 
 const ProtectedRoute = ({ children, roles = [] }) => {
   const { user, loading } = useAuth();
@@ -37,8 +45,6 @@ const ProtectedRoute = ({ children, roles = [] }) => {
   return children;
 };
 
-import React, { useState } from 'react';
-
 function App() {
   const { user } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -51,7 +57,8 @@ function App() {
         <div className="flex-1 flex flex-col min-w-0">
           {user && <Navbar setSidebarOpen={setSidebarOpen} />}
           <main className="flex-1 overflow-x-hidden overflow-y-auto p-4 md:p-6 lg:p-8 relative z-0">
-            <Routes>
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
               <Route path="/login" element={!user ? <Login /> : <Navigate to="/" />} />
               <Route path="/register" element={!user ? <Register /> : <Navigate to="/" />} />
 
@@ -162,7 +169,8 @@ function App() {
                   <Logistics />
                 </ProtectedRoute>
               } />
-            </Routes>
+              </Routes>
+            </Suspense>
           </main>
         </div>
       </div>

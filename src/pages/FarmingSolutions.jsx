@@ -4,7 +4,7 @@ import { Search, ChevronDown, CheckCircle2, MessageCircle, ThumbsUp, Leaf, Sprou
 import { useLanguage } from '../context/LanguageContext';
 
 const FarmingSolutions = () => {
-    const { t, lang } = useLanguage();
+    const { lang } = useLanguage();
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedCategory, setSelectedCategory] = useState('All');
 

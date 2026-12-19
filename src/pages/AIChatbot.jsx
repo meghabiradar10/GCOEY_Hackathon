@@ -8,6 +8,8 @@ import {
 import { useLanguage } from '../context/LanguageContext';
 import { toast } from 'react-toastify';
 
+const pickRandom = (items) => items[Math.floor(Math.random() * items.length)];
+
 const AIChatbot = () => {
     const { lang } = useLanguage(); // en, hi, mr
     const [messages, setMessages] = useState([]);
@@ -114,7 +116,7 @@ const AIChatbot = () => {
         } else {
             // Random default response
             const defaults = defaultResponses[lang] || defaultResponses['en'];
-            responseText = defaults[Math.floor(Math.random() * defaults.length)];
+            responseText = pickRandom(defaults);
         }
 
         setMessages(prev => [...prev, { role: 'bot', content: responseText, time: new Date() }]);

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { jsPDF } from 'jspdf';
 import {
     IndianRupee, FileText, CheckCircle2, AlertCircle,
     ChevronRight, Download, Phone, MapPin, Calendar,
@@ -19,8 +18,9 @@ const GovernmentSchemes = () => {
 
     const getVal = (obj) => obj[lang] || obj['en'];
 
-    const generatePDF = (scheme) => {
+    const generatePDF = async (scheme) => {
         try {
+            const { jsPDF } = await import('jspdf');
             const doc = new jsPDF();
             const title = getVal(scheme.name);
 

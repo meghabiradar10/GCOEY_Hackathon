@@ -1,20 +1,20 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, MapPin, Loader2, X, Navigation } from 'lucide-react';
-import { useLanguage } from '../../context/LanguageContext';
 
 const LocationSearch = ({ 
     onSelect, 
     placeholder = "Search location...", 
     className = "", 
     initialValue = "",
-    icon: Icon = MapPin
+    icon = MapPin
 }) => {
-    const { lang } = useLanguage();
+    const Icon = icon;
     const [query, setQuery] = useState(initialValue);
     const [results, setResults] = useState([]);
     const [loading, setLoading] = useState(false);
     const [showDropdown, setShowDropdown] = useState(false);
+    const [searchError, setSearchError] = useState(false);
     const dropdownRef = useRef(null);
     const timeoutRef = useRef(null);
 
@@ -39,16 +39,23 @@ const LocationSearch = ({
         }
 
         setLoading(true);
+        setSearchError(false);
         try {
             // Priority to Maharashtra locations for better UX in this app
             const response = await fetch(
                 `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(val)}&addressdetails=1&limit=5&countrycodes=in`
             );
+            if (!response.ok) {
+                throw new Error(`Location search failed: ${response.status}`);
+            }
             const data = await response.json();
             setResults(data);
             setShowDropdown(true);
         } catch (error) {
             console.error("Search error:", error);
+            setResults([]);
+            setShowDropdown(false);
+            setSearchError(true);
         } finally {
             setLoading(false);
         }
@@ -95,13 +102,19 @@ const LocationSearch = ({
                 />
                 {query && (
                     <button 
-                        onClick={() => { setQuery(''); setResults([]); }}
+                        onClick={() => { setQuery(''); setResults([]); setSearchError(false); }}
                         className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full text-slate-400 transition-all"
                     >
                         <X className="w-3.5 h-3.5" />
                     </button>
                 )}
             </div>
+
+            {searchError && (
+                <p className="mt-1.5 text-xs text-red-500 font-medium">
+                    Unable to search locations right now. Please try again.
+                </p>
+            )}
 
             <AnimatePresence>
                 {showDropdown && results.length > 0 && (

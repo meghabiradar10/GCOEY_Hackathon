@@ -9,9 +9,9 @@ import {
     Zap, FileText, Navigation, Settings, Wrench, Warehouse, 
     History, Clock, Target, ShieldCheck, Info
 } from 'lucide-react';
-import { jsPDF } from 'jspdf';
 import { toast } from 'react-toastify';
 import { useLanguage } from '../context/LanguageContext';
+import { useAuth } from '../context/AuthContext';
 import { Bar, Doughnut } from 'react-chartjs-2';
 import {
     Chart as ChartJS,
@@ -39,7 +39,9 @@ ChartJS.register(
 );
 
 const FinancialPlanning = () => {
-    const { lang, t } = useLanguage(); 
+    const { lang } = useLanguage();
+    const { user } = useAuth();
+    const storageKey = `gramai_farm_transactions_${user?.id ?? 'guest'}`;
     const [activeTab, setActiveTab] = useState('overview'); 
     const [showAddModal, setShowAddModal] = useState(false);
     const [farmerType, setFarmerType] = useState('small');
@@ -69,7 +71,7 @@ const FinancialPlanning = () => {
 
     // 2. State & Data
     const [transactions, setTransactions] = useState(() => {
-        const saved = localStorage.getItem('gramai_farm_transactions');
+        const saved = localStorage.getItem(storageKey);
         return saved ? JSON.parse(saved) : [
             { id: 1, type: 'income', category: 'sell', amount: 45000, date: '2025-06-15', note: 'Paddy Sale Mandi' },
             { id: 2, type: 'expense', category: 'fertilizer', amount: 12500, date: '2025-06-20', note: 'Urea for 5 acres' },
@@ -79,16 +81,17 @@ const FinancialPlanning = () => {
         ];
     });
 
-    const [goals, setGoals] = useState([
+    const [goals] = useState([
         { id: 1, title: 'Buy New Power Tiller', target: 55000, current: 24000, deadline: '2025-12-30', color: 'bg-blue-500' },
         { id: 2, title: 'Seed Fund Kharif 2026', target: 15000, current: 8000, deadline: '2026-05-15', color: 'bg-green-500' }
     ]);
 
+    const [reportFarmerId] = useState(() => Math.floor(Math.random() * 9000) + 1000);
     const [newEntry, setNewEntry] = useState({ type: 'expense', amount: '', category: 'seeds', note: '' });
 
     useEffect(() => {
-        localStorage.setItem('gramai_farm_transactions', JSON.stringify(transactions));
-    }, [transactions]);
+        localStorage.setItem(storageKey, JSON.stringify(transactions));
+    }, [transactions, storageKey]);
 
     // 3. Derived Calculations
     const totalIncome = transactions.filter(t => t.type === 'income').reduce((sum, t) => sum + t.amount, 0);
@@ -135,8 +138,9 @@ const FinancialPlanning = () => {
         toast.info("Deleted transaction");
     };
 
-    const downloadPDF = () => {
+    const downloadPDF = async () => {
         try {
+            const { jsPDF } = await import('jspdf');
             const doc = new jsPDF();
             doc.setFillColor(34, 197, 94);
             doc.rect(0, 0, 210, 40, 'F');
@@ -146,7 +150,7 @@ const FinancialPlanning = () => {
             
             doc.setTextColor(50, 50, 50);
             doc.setFontSize(12);
-            doc.text(`Farmer ID: GA-${Math.floor(Math.random()*9000)+1000}`, 20, 50);
+            doc.text(`Farmer ID: GA-${reportFarmerId}`, 20, 50);
             doc.text(`Date of Report: ${new Date().toLocaleDateString()}`, 20, 57);
             
             doc.line(20, 65, 190, 65);
@@ -163,7 +167,7 @@ const FinancialPlanning = () => {
             doc.line(20, y+2, 190, y+2);
             y += 10;
             
-            transactions.forEach((t, i) => {
+            transactions.forEach((t) => {
                 const line = `${t.date} | ${t.type.toUpperCase()} | ${t.category} | ${t.amount} | ${t.note || '-'}`;
                 doc.text(line, 20, y);
                 y += 8;
@@ -172,7 +176,7 @@ const FinancialPlanning = () => {
             
             doc.save("GramAI_Farm_Ledger.pdf");
             toast.success("PDF Downloaded!");
-        } catch (e) { toast.error("PDF Export failed"); }
+        } catch { toast.error("PDF Export failed"); }
     };
 
     // 5. Chart Config
@@ -183,15 +187,6 @@ const FinancialPlanning = () => {
             backgroundColor: ['#22c55e', '#ef4444', '#3b82f6'],
             borderRadius: 12,
             maxBarThickness: 50
-        }]
-    };
-
-    const doughnutData = {
-        labels: ['Seeds', 'Fertilizer', 'Labor', 'Machine', 'Other'],
-        datasets: [{
-            data: [4000, 12500, 8000, 4500, 1000], // Mock breakdown
-            backgroundColor: ['#4ade80', '#10b981', '#f97316', '#3b82f6', '#94a3b8'],
-            borderWidth: 0
         }]
     };
 
