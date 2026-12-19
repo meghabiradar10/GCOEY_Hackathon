@@ -1,6 +1,8 @@
 # GramAI – Rural Services on Demand
 
-**GramAI** is a React + Vite web application designed to empower smart villages and farmers with on-demand agricultural services, equipment rentals, logistics, AI crop disease scanning, government scheme guidance, marketplace shopping, land leasing, and financial management.
+**GramAI** is a React + Vite web application designed to empower smart villages and farmers with agricultural services, equipment rentals, logistics, crop scan demo, government scheme guidance, marketplace shopping, land leasing, and financial management.
+
+Frontend prototype. Data is stored in the browser's `localStorage` (no backend/database yet). Login is a demo login. Deployed on Firebase Hosting.
 
 Live deployment: https://gramai-30c5f.web.app
 
@@ -14,8 +16,8 @@ Live deployment: https://gramai-30c5f.web.app
 - **Agri Logistics (`/logistics`)** – Book agricultural transport and track logistics requests.
 - **Land Lease & Rent (`/land-lease`)** – Search and list farmland for lease, inspect soil type and lease duration, and generate lease agreements.
 - **Rural Services (`/services`)** – Hire local rural service providers.
-- **AI Crop Scan (`/ai-scan`)** – Client-side image classification using TensorFlow.js (`@tensorflow/tfjs` + `@tensorflow-models/mobilenet`) with PDF report export (`jspdf`).
-- **Govt Buddy AI (`/chatbot`)** – AI assistant interface for farming and government scheme queries.
+- **AI Crop Scan (`/ai-scan`)** – MobileNet image classification with a rule-based mapping to a sample disease list (demo), plus PDF report export (`jspdf`).
+- **Govt Buddy AI (`/chatbot`)** – Rule-based assistant using keyword matching against an inlined knowledge base for farming and government scheme queries.
 - **Govt Schemes (`/government-schemes`)** – Browse government agricultural schemes.
 - **Money Manager (`/financial-planning`)** & **Farm Calculator (`/farm-calculator`)** – Farm budgeting, charts (`chart.js` / `react-chartjs-2`), and calculation utilities.
 - **Farming Solutions (`/farming-solutions`)** – Guides and solutions for crops and farming practices.
@@ -43,11 +45,10 @@ Authentication in `src/context/AuthContext.jsx` uses simulated OTP and demo acco
 
 ## Tech Stack
 
-- **Frontend**: React 19, Vite 7, React Router DOM 7
-- **Styling & Animation**: Tailwind CSS 3, `clsx`, `tailwind-merge`, Framer Motion, Lucide React
-- **AI & Data Visualization**: TensorFlow.js (`@tensorflow/tfjs`), MobileNet (`@tensorflow-models/mobilenet`), Chart.js (`react-chartjs-2`)
-- **Maps & Utilities**: Leaflet (`react-leaflet`), `jspdf`, `react-toastify`
-- **Cloud & Hosting**: Firebase Web SDK (`firebase`), Firebase Hosting
+- **Frontend**: React, Vite, React Router (`react-router-dom`)
+- **Styling & Animation**: Tailwind CSS, Framer Motion, Lucide React, `clsx`, `tailwind-merge`
+- **AI & Data Visualization**: TensorFlow.js (`@tensorflow/tfjs`) + MobileNet (`@tensorflow-models/mobilenet`), Chart.js (`chart.js` / `react-chartjs-2`)
+- **Maps & Utilities**: Leaflet (`leaflet` / `react-leaflet`), jsPDF (`jspdf`), `react-toastify`
 
 ---
 
@@ -64,10 +65,7 @@ Authentication in `src/context/AuthContext.jsx` uses simulated OTP and demo acco
 │   ├── data/               # mockDB, platformStore
 │   ├── pages/              # Route pages (Dashboard, TractorBooking, AICropScan, etc.)
 │   ├── App.jsx             # App routes and role-protected routing
-│   ├── firebase.js         # Firebase initialization (gramai-30c5f)
 │   └── main.jsx            # Entry point and context providers
-├── firebase.json           # Firebase Hosting configuration (SPA rewrite to /index.html)
-├── .firebaserc             # Default Firebase project alias (gramai-30c5f)
 ├── render.yaml             # Render static site configuration
 ├── package.json
 └── vite.config.js
@@ -100,12 +98,14 @@ The development server runs by default at `http://localhost:5173/`.
 
 ---
 
-## Firebase Hosting Deployment
+## Deployment
 
-This project is configured for Firebase Hosting (`gramai-30c5f`) via `firebase.json` and `.firebaserc`:
+Built static assets from `dist/` (`npm run build`) are deployed on Firebase Hosting (`https://gramai-30c5f.web.app`). A Render static site configuration is also included in `render.yaml`.
 
-```bash
-npm run build
-npx -y firebase-tools@latest login
-npx -y firebase-tools@latest deploy --only hosting --project gramai-30c5f
-```
+---
+
+## Limitations / Roadmap
+
+- **Backend & Authentication**: Replace `localStorage` persistence and demo OTP login with a real backend database and production authentication.
+- **Crop Disease Model**: Replace the generic MobileNet + keyword heuristic mapping with a dedicated trained plant-disease detection model.
+- **Payment Gateway**: Integrate a real payment gateway for wallet top-ups and marketplace/booking transactions.
