@@ -17,8 +17,6 @@ import { diseases } from '../data/mockDB';
 import { toast } from 'react-toastify';
 import { jsPDF } from 'jspdf';
 import { useLanguage } from '../context/LanguageContext';
-import '@tensorflow/tfjs';
-import * as mobilenet from '@tensorflow-models/mobilenet';
 
 const AICropScan = () => {
     const { t, lang } = useLanguage();
@@ -35,6 +33,8 @@ const AICropScan = () => {
     React.useEffect(() => {
         const loadModel = async () => {
             try {
+                await import('@tensorflow/tfjs');
+                const mobilenet = await import('@tensorflow-models/mobilenet');
                 const loadedModel = await mobilenet.load();
                 setModel(loadedModel);
                 console.log("Model loaded successfully");
