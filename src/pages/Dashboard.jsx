@@ -580,6 +580,7 @@ const ProviderDash = ({ user, loading, navigate }) => {
 };
 
 const AdminDash = ({ loading }) => {
+    const [trafficWidths] = useState(() => Array.from({ length: 4 }, () => Math.random() * 100));
     return (
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
             <div>
@@ -613,13 +614,13 @@ const AdminDash = ({ loading }) => {
                 <div className="glass-card p-8 rounded-[40px]">
                     <h4 className="text-xl font-bold mb-8">Sample Traffic (Demo)</h4>
                     <div className="space-y-6">
-                        {Array.from({ length: 4 }).map((_, i) => (
+                        {trafficWidths.map((width, i) => (
                             <div key={i} className="flex items-center justify-between">
                                 <span className="text-sm font-bold opacity-70">Zone {i + i * 2}</span>
                                 <div className="flex-1 mx-8 h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                                     <motion.div
                                         initial={{ width: 0 }}
-                                        animate={{ width: `${Math.random() * 100}%` }}
+                                        animate={{ width: `${width}%` }}
                                         className="h-full bg-blue-500"
                                     />
                                 </div>

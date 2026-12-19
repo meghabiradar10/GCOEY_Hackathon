@@ -87,6 +87,7 @@ const FinancialPlanning = () => {
         { id: 2, title: 'Seed Fund Kharif 2026', target: 15000, current: 8000, deadline: '2026-05-15', color: 'bg-green-500' }
     ]);
 
+    const [reportFarmerId] = useState(() => Math.floor(Math.random() * 9000) + 1000);
     const [newEntry, setNewEntry] = useState({ type: 'expense', amount: '', category: 'seeds', note: '' });
 
     useEffect(() => {
@@ -149,7 +150,7 @@ const FinancialPlanning = () => {
             
             doc.setTextColor(50, 50, 50);
             doc.setFontSize(12);
-            doc.text(`Farmer ID: GA-${Math.floor(Math.random()*9000)+1000}`, 20, 50);
+            doc.text(`Farmer ID: GA-${reportFarmerId}`, 20, 50);
             doc.text(`Date of Report: ${new Date().toLocaleDateString()}`, 20, 57);
             
             doc.line(20, 65, 190, 65);

@@ -22,6 +22,8 @@ import { jsPDF } from 'jspdf';
 import { useWallet } from '../context/WalletContext';
 import { useAuth } from '../context/AuthContext';
 
+const createTxId = () => Math.floor(Math.random() * 90000) + 10000;
+
 const Wallet = () => {
     const { user } = useAuth();
     const { balance, transactions, addFunds, requestPayout } = useWallet();
@@ -33,6 +35,7 @@ const Wallet = () => {
     const [bankAccount, setBankAccount] = useState('HDFC Bank ****4102');
     const [isProcessing, setIsProcessing] = useState(false);
     const [paymentStep, setPaymentStep] = useState(1); // 1: Amount, 2: Razorpay Fake, 3: Success
+    const [txId, setTxId] = useState('');
 
     const [searchQuery, setSearchQuery] = useState('');
     const [typeFilter, setTypeFilter] = useState('all'); // 'all' | 'credit' | 'debit'
@@ -76,6 +79,7 @@ const Wallet = () => {
             setTimeout(() => {
                 const title = isProvider ? 'Wallet Deposit' : 'Wallet Refill (Demo Payment)';
                 addFunds(Number(amount), title);
+                setTxId(createTxId());
                 setPaymentStep(3);
                 setIsProcessing(false);
             }, 1800);
@@ -467,7 +471,7 @@ const Wallet = () => {
                                             <h4 className="text-2xl font-black mb-1">Success!</h4>
                                             <p className="text-slate-500">₹{amount} has been added to your wallet.</p>
                                             <p className="text-xs text-primary-600 font-bold mt-2">
-                                                TX ID: #GRAM-{Math.floor(Math.random() * 90000) + 10000}
+                                                TX ID: #GRAM-{txId}
                                             </p>
                                         </div>
                                         <button
