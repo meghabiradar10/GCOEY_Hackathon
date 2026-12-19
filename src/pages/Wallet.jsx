@@ -74,7 +74,7 @@ const Wallet = () => {
         setTimeout(() => {
             setIsProcessing(true);
             setTimeout(() => {
-                const title = isProvider ? 'Wallet Deposit' : 'Wallet Refill (Razorpay)';
+                const title = isProvider ? 'Wallet Deposit' : 'Wallet Refill (Demo Payment)';
                 addFunds(Number(amount), title);
                 setPaymentStep(3);
                 setIsProcessing(false);
@@ -399,8 +399,8 @@ const Wallet = () => {
                                 </h3>
                                 <p className="text-white/70 text-sm">
                                     {isProvider
-                                        ? 'Add security deposit or account credit securely'
-                                        : 'Enter amount to add securely via Razorpay UPI'}
+                                        ? 'Add simulated security deposit or account credit (demo)'
+                                        : 'Enter amount for simulated payment (no real money)'}
                                 </p>
                             </div>
 
@@ -452,7 +452,7 @@ const Wallet = () => {
                                             </div>
                                             <div className="text-left">
                                                 <p className="text-xs font-bold text-slate-400 uppercase">Redirecting to</p>
-                                                <p className="font-black text-blue-600">RAZORPAY SECURE GATEWAY</p>
+                                                <p className="font-black text-blue-600">SIMULATED PAYMENT (DEMO)</p>
                                             </div>
                                         </div>
                                     </div>

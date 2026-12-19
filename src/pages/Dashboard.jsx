@@ -605,7 +605,7 @@ const AdminDash = ({ user, loading, t }) => {
                     </div>
                 </div>
                 <div className="glass-card p-8 rounded-[40px]">
-                    <h4 className="text-xl font-bold mb-8">Server Traffic (Live)</h4>
+                    <h4 className="text-xl font-bold mb-8">Sample Traffic (Demo)</h4>
                     <div className="space-y-6">
                         {Array.from({ length: 4 }).map((_, i) => (
                             <div key={i} className="flex items-center justify-between">

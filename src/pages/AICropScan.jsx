@@ -120,7 +120,7 @@ const AICropScan = () => {
                     setResult({
                         type: 'no_plant',
                         title: 'No Plant Detected',
-                        message: `The AI is 98% sure this is NOT a crop or leaf. We detected: ${topPrediction.className}. Please upload a clear photo of the infected leaf for an accurate diagnosis.`,
+                        message: `The model (${topProb.toFixed(1)}% confidence) indicates this may not be a crop or leaf. We detected: ${topPrediction.className}. Please upload a clear photo of the infected leaf for an accurate diagnosis.`,
                         confidence: topProb.toFixed(1)
                     });
                     toast.warn('Please upload a photo of a plant leaf.');
@@ -209,7 +209,7 @@ const AICropScan = () => {
         <div className="max-w-4xl mx-auto space-y-8 pb-12">
             <div className="text-center">
                 <h2 className="text-4xl font-black mb-2">{t('aiScan')} Sentinel</h2>
-                <p className="text-slate-500 dark:text-slate-400">{lang === 'mr' ? '९८% अचूकतेसह रोग शोधण्यासाठी तुमच्या पिकाचा फोटो अपलोड करा.' : 'Upload a photo of your crop to detect diseases with 98% accuracy.'}</p>
+                <p className="text-slate-500 dark:text-slate-400">{lang === 'mr' ? 'डेमो अंदाजानुसार रोग शोधण्यासाठी तुमच्या पिकाचा फोटो अपलोड करा.' : 'Upload a photo of your crop for a demo disease estimate.'}</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
