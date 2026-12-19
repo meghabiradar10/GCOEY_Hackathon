@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -24,15 +24,15 @@ const Notifications = () => {
     const navigate = useNavigate();
     const [notificationsList, setNotificationsList] = useState([]);
 
-    const loadNotifications = () => {
+    const loadNotifications = useCallback(() => {
         if (!user) return;
         const list = getNotificationsForUser(user);
         setNotificationsList(list);
-    };
+    }, [user]);
 
     useEffect(() => {
         loadNotifications();
-    }, [user]);
+    }, [loadNotifications]);
 
     const handleClearAll = () => {
         if (!user) return;

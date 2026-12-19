@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -277,12 +277,12 @@ const ProviderDash = ({ user, loading, navigate }) => {
     const [showHeatmap, setShowHeatmap] = useState(false);
     const [selectedBooking, setSelectedBooking] = useState(null);
 
-    const loadProviderData = () => {
+    const loadProviderData = useCallback(() => {
         const eq = getEquipmentsByProvider(providerId);
         const bk = getBookingsByProvider(providerId);
         setProviderEquipments(eq);
         setProviderBookings(bk);
-    };
+    }, [providerId]);
 
     useEffect(() => {
         loadProviderData();
@@ -292,7 +292,7 @@ const ProviderDash = ({ user, loading, navigate }) => {
             window.removeEventListener('storage', loadProviderData);
             clearInterval(interval);
         };
-    }, [providerId]);
+    }, [loadProviderData]);
 
     // Dynamic metrics
     const totalRevenue = providerBookings
