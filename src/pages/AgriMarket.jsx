@@ -173,10 +173,10 @@ const AgriMarket = () => {
 
         setIsPlacingOrder(true);
         setTimeout(() => {
+            const id = `AGRI-${Math.floor(Math.random() * 9000000) + 1000000}`;
             if (paymentMethod === 'wallet') {
-                spendFunds(cartTotal, `Order for AgriMarket #${Math.floor(Math.random() * 90000) + 10000}`);
+                spendFunds(cartTotal, `Order for AgriMarket #${id}`);
             }
-            const id = 'AGRI-' + Math.floor(Math.random() * 9000000) + 1000000;
             setOrderId(id);
             setIsPlacingOrder(false);
             setCheckoutStep(3);
