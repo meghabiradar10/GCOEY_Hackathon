@@ -19,7 +19,6 @@ import {
 } from '../data/platformStore';
 import GpsMap from '../components/common/GpsMap';
 import LocationSearch from '../components/common/LocationSearch';
-import { jsPDF } from 'jspdf';
 import { toast } from 'react-toastify';
 
 /* ─── Static Demo Data ─────────────────────────────────── */
@@ -269,7 +268,8 @@ const TractorBooking = () => {
     const [activeBookingId, setActiveBookingId] = useState(null);
     const [bookingStatus, setBookingStatus] = useState('PENDING');
 
-    const handleDownloadReceipt = () => {
+    const handleDownloadReceipt = async () => {
+        const { jsPDF } = await import('jspdf');
         const doc = new jsPDF();
         
         // Colors

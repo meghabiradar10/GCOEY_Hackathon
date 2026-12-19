@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MapPin, Phone, User, CheckCircle2, Search, Filter, Warehouse, Clock, Calendar, ArrowRight, ShieldCheck, Star, Plus, FileText, Landmark, X, ChevronRight, Download, CreditCard } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { jsPDF } from 'jspdf';
 import { toast } from 'react-toastify';
 
 const LandLease = () => {
@@ -85,7 +84,8 @@ const LandLease = () => {
         setBookingStage('list');
     };
 
-    const downloadAgreement = () => {
+    const downloadAgreement = async () => {
+        const { jsPDF } = await import('jspdf');
         const doc = new jsPDF();
         doc.setFontSize(22);
         doc.text("Land Lease Agreement", 105, 20, { align: "center" });

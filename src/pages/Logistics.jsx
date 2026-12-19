@@ -24,7 +24,6 @@ import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { toast } from 'react-toastify';
 import LocationSearch from '../components/common/LocationSearch';
-import { jsPDF } from 'jspdf';
 import { useWallet } from '../context/WalletContext';
 
 
@@ -119,7 +118,8 @@ const Logistics = () => {
     const [selectedVehicle, setSelectedVehicle] = useState(null);
     const [isBooked, setIsBooked] = useState(false);
 
-    const handleDownloadReceipt = () => {
+    const handleDownloadReceipt = async () => {
+        const { jsPDF } = await import('jspdf');
         const doc = new jsPDF();
         const total = Math.round(realDistance * parseFloat(selectedVehicle?.price.replace(/[₹/km]/g, '') || 15));
         

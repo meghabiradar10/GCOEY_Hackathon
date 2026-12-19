@@ -15,7 +15,6 @@ import {
 } from 'lucide-react';
 import { diseases } from '../data/mockDB';
 import { toast } from 'react-toastify';
-import { jsPDF } from 'jspdf';
 import { useLanguage } from '../context/LanguageContext';
 
 const AICropScan = () => {
@@ -191,7 +190,8 @@ const AICropScan = () => {
         }
     };
 
-    const downloadReport = () => {
+    const downloadReport = async () => {
+        const { jsPDF } = await import('jspdf');
         const doc = new jsPDF();
         doc.setFontSize(22);
         doc.text('GramAI Crop Health Report', 20, 20);

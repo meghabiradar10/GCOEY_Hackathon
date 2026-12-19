@@ -9,7 +9,6 @@ import { useLanguage } from '../context/LanguageContext';
 import { useWallet } from '../context/WalletContext';
 import { toast } from 'react-toastify';
 import LocationSearch from '../components/common/LocationSearch';
-import { jsPDF } from 'jspdf';
 
 const AgriMarket = () => {
     const { t, lang } = useLanguage();
@@ -183,8 +182,9 @@ const AgriMarket = () => {
         }, 2000);
     };
 
-    const generateReceipt = () => {
+    const generateReceipt = async () => {
         try {
+            const { jsPDF } = await import('jspdf');
             const doc = new jsPDF();
             doc.setFillColor(245, 248, 245);
             doc.rect(0, 0, 210, 297, 'F');

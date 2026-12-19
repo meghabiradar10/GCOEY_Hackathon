@@ -17,7 +17,6 @@ import {
     ArrowRight
 } from 'lucide-react';
 import { toast } from 'react-toastify';
-import { jsPDF } from 'jspdf';
 
 import { useWallet } from '../context/WalletContext';
 import { useAuth } from '../context/AuthContext';
@@ -103,8 +102,9 @@ const Wallet = () => {
         }
     };
 
-    const downloadReceipt = (tx) => {
+    const downloadReceipt = async (tx) => {
         try {
+            const { jsPDF } = await import('jspdf');
             const doc = new jsPDF();
             const primaryColor = [22, 163, 74];
             doc.setFillColor(...primaryColor);

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { jsPDF } from 'jspdf';
 import { cropEstimates } from '../data/mockDB';
 import {
     Calculator, Volume2, Languages, ChevronRight, ChevronLeft,
@@ -101,10 +100,11 @@ const FarmCalculator = () => {
         setStep(4);
     };
 
-    const downloadReport = () => {
+    const downloadReport = async () => {
         if (!calculations) return;
 
         try {
+            const { jsPDF } = await import('jspdf');
             const doc = new jsPDF();
             doc.setFontSize(22);
             doc.text("GramAI - Farm Estimate", 20, 20);

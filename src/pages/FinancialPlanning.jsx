@@ -9,7 +9,6 @@ import {
     Zap, FileText, Navigation, Settings, Wrench, Warehouse, 
     History, Clock, Target, ShieldCheck, Info
 } from 'lucide-react';
-import { jsPDF } from 'jspdf';
 import { toast } from 'react-toastify';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
@@ -139,8 +138,9 @@ const FinancialPlanning = () => {
         toast.info("Deleted transaction");
     };
 
-    const downloadPDF = () => {
+    const downloadPDF = async () => {
         try {
+            const { jsPDF } = await import('jspdf');
             const doc = new jsPDF();
             doc.setFillColor(34, 197, 94);
             doc.rect(0, 0, 210, 40, 'F');
