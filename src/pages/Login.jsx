@@ -30,7 +30,7 @@ const Login = () => {
             await login(r, defaultPhone || '9876543210', defaultName || (r === 'admin' ? 'System Admin' : 'Rajesh Farmer'), customId);
             toast.success(`Logged in as ${defaultName || r}!`);
             navigate('/');
-        } catch (err) {
+        } catch {
             toast.error('Login Failed');
         } finally {
             setIsVerifying(false);
@@ -50,7 +50,7 @@ const Login = () => {
             await login(role, phone, name);
             toast.success('Login Successful!');
             navigate('/');
-        } catch (err) {
+        } catch {
             toast.error('Invalid OTP');
         } finally {
             setIsVerifying(false);
@@ -92,7 +92,7 @@ const Login = () => {
             await login(role, phone, name || 'User');
             toast.success('Login Successful! 🎉');
             setTimeout(() => navigate('/'), 500);
-        } catch (err) {
+        } catch {
             toast.error('Login failed. Please try again.');
             setOtp(['', '', '', '']);
             document.getElementById('otp-0').focus();

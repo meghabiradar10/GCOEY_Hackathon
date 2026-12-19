@@ -1,16 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, MapPin, Loader2, X, Navigation } from 'lucide-react';
-import { useLanguage } from '../../context/LanguageContext';
 
 const LocationSearch = ({ 
     onSelect, 
     placeholder = "Search location...", 
     className = "", 
     initialValue = "",
-    icon: Icon = MapPin
+    icon = MapPin
 }) => {
-    const { lang } = useLanguage();
+    const Icon = icon;
     const [query, setQuery] = useState(initialValue);
     const [results, setResults] = useState([]);
     const [loading, setLoading] = useState(false);

@@ -67,7 +67,7 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
         <>
             {/* Desktop Sidebar */}
             <aside className="w-64 lg:w-72 hidden md:flex flex-col bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 h-screen sticky top-0 z-30">
-                <SidebarContent filteredMenu={filteredMenu} t={t} lang={lang} setLang={setLang} user={user} logout={logout} navigate={navigate} location={location} />
+                <SidebarContent filteredMenu={filteredMenu} lang={lang} setLang={setLang} user={user} logout={logout} navigate={navigate} location={location} />
             </aside>
 
             {/* Mobile Sidebar (Drawer) */}
@@ -93,7 +93,7 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
                                     <X className="w-5 h-5 text-slate-500" />
                                 </button>
                             </div>
-                            <SidebarContent filteredMenu={filteredMenu} t={t} lang={lang} setLang={setLang} user={user} logout={logout} navigate={navigate} location={location} setIsOpen={setIsOpen} />
+                            <SidebarContent filteredMenu={filteredMenu} lang={lang} setLang={setLang} user={user} logout={logout} navigate={navigate} location={location} setIsOpen={setIsOpen} />
                         </motion.aside>
                     </>
                 )}
@@ -102,7 +102,7 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
     );
 };
 
-const SidebarContent = ({ filteredMenu, t, lang, setLang, user, logout, navigate, location, setIsOpen }) => (
+const SidebarContent = ({ filteredMenu, lang, setLang, user, logout, navigate, location, setIsOpen }) => (
     <>
         <div className="p-6 flex items-center gap-3">
             <div className="bg-primary-600 p-2 rounded-xl">

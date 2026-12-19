@@ -22,7 +22,6 @@ import {
 import { MapContainer, TileLayer, Marker, Popup, Polyline, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
-import { useLanguage } from '../context/LanguageContext';
 import { toast } from 'react-toastify';
 import LocationSearch from '../components/common/LocationSearch';
 import { jsPDF } from 'jspdf';
@@ -94,7 +93,6 @@ const vehicles = [
 ];
 
 const Logistics = () => {
-    const { t } = useLanguage();
     const [activeTab, setActiveTab] = useState('track'); // 'book' or 'track'
     const [trackingId, setTrackingId] = useState('GRM-7829-X2');
     const [truckPos, setTruckPos] = useState([19.0760, 72.8777]); // Mumbai area
@@ -236,7 +234,7 @@ const Logistics = () => {
         toast.success(`Tracking shipment ${searchQuery}`);
     };
 
-    const { balance, spendFunds } = useWallet();
+    const { spendFunds } = useWallet();
 
     const handleConfirmBooking = () => {
         if (!selectedVehicle) {

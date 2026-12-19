@@ -14,7 +14,6 @@ const WalletContext = createContext();
 export const WalletProvider = ({ children }) => {
     const { user } = useAuth();
     const activeUserId = user?.id || 'guest';
-    const activeRole = user?.role || 'farmer';
 
     const [balance, setBalance] = useState(0);
     const [transactions, setTransactions] = useState([]);
@@ -30,7 +29,7 @@ export const WalletProvider = ({ children }) => {
         // Backward compatibility: If it's farmer_1 and old localStorage keys exist, migrate once
         const oldBalance = localStorage.getItem('gramai_wallet_balance');
         const oldTx = localStorage.getItem('gramai_wallet_tx');
-        const wallet = getUserWallet(user.id, user.role);
+        const wallet = getUserWallet(user.id);
 
         if (user.id === 'farmer_1' && oldBalance && (!wallet || wallet.transactions.length === 0)) {
             const parsedOldTx = oldTx ? JSON.parse(oldTx) : [];

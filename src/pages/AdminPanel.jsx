@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
     Users,
@@ -55,7 +55,6 @@ const AdminPanel = () => {
     const { tab } = useParams();
     const navigate = useNavigate();
     const [activeTab, setActiveTab] = useState(tab || 'users');
-    const [filterStatus, setFilterStatus] = useState('All');
 
     // Sync state if URL changes
     React.useEffect(() => {

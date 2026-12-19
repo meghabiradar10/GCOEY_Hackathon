@@ -13,7 +13,6 @@ import { useAuth } from '../context/AuthContext';
 import { 
     createBooking, 
     addWalletCredit, 
-    getAvailableEquipments, 
     getAllBookings, 
     updateBookingStatus, 
     updateBooking 
@@ -353,7 +352,7 @@ const TractorBooking = () => {
         toast.success("Tractor Receipt Downloaded!");
     };
 
-    const { balance, spendFunds } = useWallet();
+    const { spendFunds } = useWallet();
 
     const handleFinishWork = () => {
         const bId = activeBookingId || `TRC-${Math.floor(Math.random() * 90000) + 10000}`;
@@ -472,7 +471,7 @@ const TractorBooking = () => {
                         toast.warn('Location lookup failed. Using demo location: Kothrud, Pune');
                     }
                 },
-                (err) => {
+                () => {
                     setLocating(false); setVillage('Kothrud'); setLocation('Kothrud, Pune'); setStage('category');
                     toast.error(lang === 'mr' ? 'GPS सापडले नाही, कृपया नोंद करा' : 'GPS error. Using Demo Location: Kothrud');
                 }

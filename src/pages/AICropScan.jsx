@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -17,7 +17,7 @@ import { diseases } from '../data/mockDB';
 import { toast } from 'react-toastify';
 import { jsPDF } from 'jspdf';
 import { useLanguage } from '../context/LanguageContext';
-import * as tf from '@tensorflow/tfjs';
+import '@tensorflow/tfjs';
 import * as mobilenet from '@tensorflow-models/mobilenet';
 
 const AICropScan = () => {

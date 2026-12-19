@@ -40,7 +40,7 @@ ChartJS.register(
 );
 
 const FinancialPlanning = () => {
-    const { lang, t } = useLanguage();
+    const { lang } = useLanguage();
     const { user } = useAuth();
     const storageKey = `gramai_farm_transactions_${user?.id ?? 'guest'}`;
     const [activeTab, setActiveTab] = useState('overview'); 
@@ -82,7 +82,7 @@ const FinancialPlanning = () => {
         ];
     });
 
-    const [goals, setGoals] = useState([
+    const [goals] = useState([
         { id: 1, title: 'Buy New Power Tiller', target: 55000, current: 24000, deadline: '2025-12-30', color: 'bg-blue-500' },
         { id: 2, title: 'Seed Fund Kharif 2026', target: 15000, current: 8000, deadline: '2026-05-15', color: 'bg-green-500' }
     ]);
@@ -166,7 +166,7 @@ const FinancialPlanning = () => {
             doc.line(20, y+2, 190, y+2);
             y += 10;
             
-            transactions.forEach((t, i) => {
+            transactions.forEach((t) => {
                 const line = `${t.date} | ${t.type.toUpperCase()} | ${t.category} | ${t.amount} | ${t.note || '-'}`;
                 doc.text(line, 20, y);
                 y += 8;
@@ -175,7 +175,7 @@ const FinancialPlanning = () => {
             
             doc.save("GramAI_Farm_Ledger.pdf");
             toast.success("PDF Downloaded!");
-        } catch (e) { toast.error("PDF Export failed"); }
+        } catch { toast.error("PDF Export failed"); }
     };
 
     // 5. Chart Config
@@ -186,15 +186,6 @@ const FinancialPlanning = () => {
             backgroundColor: ['#22c55e', '#ef4444', '#3b82f6'],
             borderRadius: 12,
             maxBarThickness: 50
-        }]
-    };
-
-    const doughnutData = {
-        labels: ['Seeds', 'Fertilizer', 'Labor', 'Machine', 'Other'],
-        datasets: [{
-            data: [4000, 12500, 8000, 4500, 1000], // Mock breakdown
-            backgroundColor: ['#4ade80', '#10b981', '#f97316', '#3b82f6', '#94a3b8'],
-            borderWidth: 0
         }]
     };
 

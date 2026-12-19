@@ -18,9 +18,8 @@ const AgriMarket = () => {
     const [cart, setCart] = useState([]);
     const [showCart, setShowCart] = useState(false);
     const [checkoutStep, setCheckoutStep] = useState(0); // 0: Browse, 1: Address, 2: Payment, 3: Success
-    const [address, setAddress] = useState(null);
-    const [addressName, setAddressName] = useState('');
-    const [isPlacingOrder, setIsPlacingOrder] = useState(false);
+    const [addressName] = useState('');
+    const [, setIsPlacingOrder] = useState(false);
     const [orderId, setOrderId] = useState('');
     const [paymentMethod, setPaymentMethod] = useState('wallet');
 

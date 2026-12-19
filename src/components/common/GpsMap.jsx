@@ -110,11 +110,9 @@ const TractorMarker = ({ userPos }) => {
 };
 
 const GpsMap = ({ activeTrack = null, className = "", externalCenter = null, onLocationChange = null }) => {
-    const [scannedPoints, setScannedPoints] = useState([]);
-    const [isPinging, setIsPinging] = useState(true);
     const [activeLayer, setActiveLayer] = useState('satellite'); // satellite, soil, government
     const [selectedPOI, setSelectedPOI] = useState(null);
-    const [showGovServices, setShowGovServices] = useState(true);
+    const [showGovServices] = useState(true);
 
     const [userLocation, setUserLocation] = useState({ lat: 18.5204, lng: 73.8567, name: 'Pune' }); // Default to Pune
     const [locating, setLocating] = useState(false);
@@ -139,16 +137,10 @@ const GpsMap = ({ activeTrack = null, className = "", externalCenter = null, onL
     }, [userLocation, onLocationChange]);
 
     useEffect(() => {
-        const interval = setInterval(() => {
-            setIsPinging(prev => !prev);
-        }, 2000);
-
         // Auto-locate on mount if no external center
         if (!externalCenter) {
             handleLocate();
         }
-
-        return () => clearInterval(interval);
     }, []);
 
     const handleLocate = () => {

@@ -1,7 +1,6 @@
 const MAHARASHTRA_VILLAGES = ["Pune", "Mumbai", "Nagpur", "Nashik", "Aurangabad", "Solapur", "Amravati", "Kolhapur", "Sangli", "Satara", "Ahmednagar", "Jalgaon", "Latur", "Dhule", "Parbhani", "Ratnagiri", "Gondia", "Wardha", "Bhandara", "Buldhana"];
 const NAMES = ["Rahul Deshmukh", "Sanjay Patil", "Anjali Kulkarni", "Priyanka Pawar", "Amit Shinde", "Snehal More", "Bikash Gaikwad", "Deepak Jadhav", "Sasmita Bhonsle", "Tapan Joshi", "Manas Chavan", "Jyoti Kadam", "Sumitra Rane", "Ranjit Sawant", "Rashmita Ghorpade", "Prabhat Tendulkar", "Gitanjali Phadke", "Satyajit Vichare", "Bijay Mane", "Monalisa Koli"];
 
-const generateID = () => Math.random().toString(36).substr(2, 9);
 const getRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const getRandomDate = (start, end) => new Date(start.getTime() + Math.random() * (end.getTime() - start.getTime())).toISOString();
 
