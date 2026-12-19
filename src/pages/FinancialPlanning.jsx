@@ -12,6 +12,7 @@ import {
 import { jsPDF } from 'jspdf';
 import { toast } from 'react-toastify';
 import { useLanguage } from '../context/LanguageContext';
+import { useAuth } from '../context/AuthContext';
 import { Bar, Doughnut } from 'react-chartjs-2';
 import {
     Chart as ChartJS,
@@ -39,7 +40,9 @@ ChartJS.register(
 );
 
 const FinancialPlanning = () => {
-    const { lang, t } = useLanguage(); 
+    const { lang, t } = useLanguage();
+    const { user } = useAuth();
+    const storageKey = `gramai_farm_transactions_${user?.id ?? 'guest'}`;
     const [activeTab, setActiveTab] = useState('overview'); 
     const [showAddModal, setShowAddModal] = useState(false);
     const [farmerType, setFarmerType] = useState('small');
@@ -69,7 +72,7 @@ const FinancialPlanning = () => {
 
     // 2. State & Data
     const [transactions, setTransactions] = useState(() => {
-        const saved = localStorage.getItem('gramai_farm_transactions');
+        const saved = localStorage.getItem(storageKey);
         return saved ? JSON.parse(saved) : [
             { id: 1, type: 'income', category: 'sell', amount: 45000, date: '2025-06-15', note: 'Paddy Sale Mandi' },
             { id: 2, type: 'expense', category: 'fertilizer', amount: 12500, date: '2025-06-20', note: 'Urea for 5 acres' },
@@ -87,8 +90,8 @@ const FinancialPlanning = () => {
     const [newEntry, setNewEntry] = useState({ type: 'expense', amount: '', category: 'seeds', note: '' });
 
     useEffect(() => {
-        localStorage.setItem('gramai_farm_transactions', JSON.stringify(transactions));
-    }, [transactions]);
+        localStorage.setItem(storageKey, JSON.stringify(transactions));
+    }, [transactions, storageKey]);
 
     // 3. Derived Calculations
     const totalIncome = transactions.filter(t => t.type === 'income').reduce((sum, t) => sum + t.amount, 0);
