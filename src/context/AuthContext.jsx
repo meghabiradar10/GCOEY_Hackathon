@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState } from 'react';
 
 const AuthContext = createContext();
 
@@ -45,21 +45,18 @@ export const DEMO_USERS = {
 };
 
 export const AuthProvider = ({ children }) => {
-    const [user, setUser] = useState(null);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
+    const [user, setUser] = useState(() => {
         const savedSession = localStorage.getItem('gramai_session');
         if (savedSession) {
             try {
-                const sessionData = JSON.parse(savedSession);
-                setUser(sessionData);
+                return JSON.parse(savedSession);
             } catch (e) {
                 console.error("Failed to parse saved session", e);
             }
         }
-        setLoading(false);
-    }, []);
+        return null;
+    });
+    const [loading, setLoading] = useState(false);
 
     const login = async (role, phone = '', name = '', customId = null) => {
         setLoading(true);
